@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Async Await</title>
+</head>
+
+<body>
+
+    <h1>Async Await Example</h1>
+
+    <button onclick="displayData()">Get Data</button>
+
+    <p id="output"></p>
+
+    <script>
+
+        function getData() {
+
+            return new Promise(function (resolve) {
+
+                setTimeout(function () {
+
+                    resolve("Data received successfully!");
+
+                }, 2000);
+
+            });
+
+        }
+
+        async function displayData() {
+
+            document.getElementById("output").innerHTML = "Loading...";
+
+            let result = await getData();
+
+            document.getElementById("output").innerHTML = result;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
